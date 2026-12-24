@@ -1,12 +1,18 @@
-# NIST RMF Authorization Package — Tactical Data Processing Workstation (TDPW-1)
+# NIST RMF Authorization Package | TDPW-1
 
-**A fictional Air Force RMF portfolio project | GRC / ISSO skills demonstration**
+![Framework: NIST RMF](https://img.shields.io/badge/Framework-NIST%20RMF-5266a5?style=flat-square) ![Controls: SP 800-53 Rev 5](https://img.shields.io/badge/Controls-SP%20800--53%20Rev%205-5266a5?style=flat-square) ![Environment: Fictional lab](https://img.shields.io/badge/Environment-Fictional%20lab-64748b?style=flat-square)
+
+**A fictional Air Force workstation | GRC / ISSO skills demonstration**
+
+| 20 documented controls | 10 simulated assessment checks | 7 open findings |
+| :---: | :---: | :---: |
+| System security plan | Security control assessment | POA&M remediation tracking |
 
 ---
 
 ## About This Project
 
-This repository contains a complete, fictional NIST Risk Management Framework (RMF) authorization package built to demonstrate practical GRC (Governance, Risk, and Compliance) and ISSO (Information System Security Officer) documentation skills relevant to Department of Defense and Air Force cybersecurity roles.
+This repository contains a scoped, fictional NIST Risk Management Framework (RMF) authorization package built to demonstrate practical GRC (Governance, Risk, and Compliance) and ISSO (Information System Security Officer) documentation skills relevant to Department of Defense and Air Force cybersecurity roles.
 
 Everything in this repository — the system, the unit, the personnel, and the findings — is **fictional**. It was created as a training and portfolio exercise to practice producing authorization artifacts the way they would be developed for a real Air Force information system under NIST SP 800-37 Rev 2, using NIST SP 800-53 Rev 5 controls and Air Force implementation guidance such as AFI 17-101, *Risk Management Framework (RMF) for Air Force Information Technology*.
 
@@ -35,8 +41,9 @@ TDPW-1 was designed as a realistic but simplified system: a single, non-networke
 | [`SSP.md`](./SSP.md) | **System Security Plan** — system identification, environment/architecture, FIPS 199 categorization, applicable overlays and tailoring decisions, 20 documented NIST SP 800-53 Rev 5 controls across AC, AU, CM, IA, SC, and SI families, and assigned roles/POCs. |
 | [`POAM.md`](./POAM.md) | **Plan of Action and Milestones** — 7 open findings in table format, each with weakness ID, description, severity, responsible office, scheduled completion date, resources required, and current status. |
 | [`SCA.md`](./SCA.md) | **Security Control Assessment Summary** — assessment scope and SP 800-53A methodology, 10 controls tested with test method/expected/actual results and Satisfied / Other Than Satisfied findings, plus an overall assessment summary and authorization recommendation. |
+| [`Continuity-and-Disaster-Recovery.md`](./Continuity-and-Disaster-Recovery.md) | **Continuity and Disaster Recovery Plan** — proposed recovery targets, backup procedures, and response steps for the simulated workstation. |
 
-The three documents are cross-referenced: findings noted as "Partially Implemented" in the SSP are the same controls tested as "Other Than Satisfied" in the SCA, which in turn map to the corresponding weakness entries in the POA&M — mirroring how a real authorization package ties together across artifacts.
+The three core authorization documents are cross-referenced: findings noted as "Partially Implemented" in the SSP are the same controls tested as "Other Than Satisfied" in the SCA, which in turn map to the corresponding weakness entries in the POA&M — mirroring how a real authorization package ties together across artifacts.
 
 ## Why This Project
 
