@@ -7,7 +7,7 @@
 | **Document Classification** | Unclassified // FOUO |
 | **System Name** | Tactical Data Processing Workstation (TDPW-1) |
 | **System Owner** | 88th Air Base Wing (88 ABW), Wright-Patterson Air Force Base, Dayton, OH |
-| **Assessment Type** | Full Security Control Assessment in support of Initial ATO |
+| **Assessment Type** | Scoped Security Control Assessment (10 selected controls; initial ATO exercise) |
 | **Assessment Date(s)** | 8 June 2026 – 12 June 2026 |
 | **Security Control Assessor (SCA)** | Ms. Renee K. Ashworth, AFMC Detachment 1, Assessment and Authorization Division |
 | **ISSO Point of Contact** | TSgt Maria E. Delgado, 88th Communications Squadron |
@@ -24,7 +24,7 @@ This Security Control Assessment (SCA) evaluated a representative subset of the 
 
 The scope of this assessment includes 10 controls selected from the TDPW-1 System Security Plan (SSP), spanning the Access Control (AC), Audit and Accountability (AU), Configuration Management (CM), Identification and Authentication (IA), System and Communications Protection (SC), and System and Information Integrity (SI) families. Controls were selected to provide representative coverage across all six families and to prioritize controls with elevated risk given the system's standalone, non-networked architecture.
 
-This assessment does not constitute a full baseline assessment of all applicable controls; the remaining Moderate baseline controls documented in the SSP will be assessed in accordance with the system's continuous monitoring schedule.
+This assessment does not constitute a full baseline assessment of all applicable controls; the remaining selected and applicable baseline controls require assessment before a full authorization decision.
 
 ---
 
@@ -51,7 +51,7 @@ Assessment results are reported using the SP 800-53A finding categories of **Sat
 | 5 | AU-2 | Event Logging | Examine | Security-relevant events (logon/logoff, account management, object access failures, privilege use) are logged per STIG audit policy. | Windows Event Log configuration confirmed to match required audit policy settings; sample log review showed logon/logoff and account management events being captured as expected. | **Satisfied** |
 | 6 | AU-8 | Time Stamps | Examine, Test | System clock accurately reflects an authoritative time source, supporting reliable audit log correlation. | System clock found to have drifted approximately 6 minutes from the authoritative reference time at time of testing; manual synchronization process is in place but had not been performed within the expected interval. | **Other Than Satisfied** |
 | 7 | CM-6 | Configuration Settings | Test | System configuration settings comply with the DISA Windows 11 STIG baseline with no open findings. | SCAP compliance scan identified 6 open STIG findings (e.g., PowerShell script block logging not fully enabled, WinRM service not disabled, SMBv1 client removal unconfirmed); baseline substantially but not fully compliant. | **Other Than Satisfied** |
-| 8 | IA-2 | Identification and Authentication (Organizational Users) | Examine, Interview | Users are uniquely identified and authenticated, ideally leveraging DoD-standard multi-factor authentication (CAC/PKI). | Unique username/password authentication confirmed for all users; however, no CAC/PKI-based multi-factor authentication capability exists due to the system's standalone architecture, representing a deviation from DoD MFA requirements. | **Other Than Satisfied** |
+| 8 | IA-2 | Identification and Authentication (Organizational Users) | Examine, Interview | Users are uniquely identified and authenticated using the required multi-factor authentication mechanism in the simulated environment. | Unique username/password authentication confirmed for all users; however, no CAC/PKI-based multi-factor authentication capability exists due to the system's standalone architecture, representing a deviation from DoD MFA requirements. | **Other Than Satisfied** |
 | 9 | SC-28 | Protection of Information at Rest | Examine, Test | Fixed disk and approved removable media are encrypted to protect SBU data at rest. | BitLocker confirmed enabled and TPM-backed on the system drive; sampled removable media confirmed to be hardware-encrypted per media control SOP. | **Satisfied** |
 | 10 | SI-2 | Flaw Remediation | Examine, Interview | Security patches are applied within DoD-required timelines for the severity of identified vulnerabilities. | Patch application confirmed via offline media on a monthly cadence; review of patch records showed High-severity vulnerability patches were applied outside the 30-day DoD remediation requirement due to the offline update process. | **Other Than Satisfied** |
 
@@ -59,11 +59,11 @@ Assessment results are reported using the SP 800-53A finding categories of **Sat
 
 ## 4. Overall Assessment Findings Summary
 
-Of the 10 controls assessed, **6 were found Satisfied** and **4 were found Other Than Satisfied**. The four unsatisfied findings (AU-8, CM-6, IA-2, SI-2) have been documented in the system's Plan of Action and Milestones (POA&M) with assigned responsible offices, resourcing estimates, and scheduled completion dates.
+Of the 10 controls assessed, **6 were found Satisfied** and **4 were found Other Than Satisfied**. The four unsatisfied findings (AU-8, CM-6, IA-2, SI-2) map to POAM-TDPW1-007, -003, -001 and -002 respectively. Three other open POA&M items (SI-4, IA-5 and MP-5) arise from separate fictional ISSO self-assessment activities and were outside this SCA test sample. The June 19 report preserves the assessment-time results; remediation progress reported on June 28 is recorded in the July 1 POA&M.
 
-None of the identified weaknesses were assessed as High-severity system-level failures that would preclude an authorization decision; however, the absence of multi-factor authentication (IA-2) is flagged as the highest-priority finding given its direct relevance to DoD identity assurance requirements, and is recommended for expedited remediation. The remaining findings (CM-6, SI-2, AU-8) reflect operational limitations inherent to the system's standalone, non-networked design and are considered manageable through the compensating controls and remediation timelines documented in the POA&M.
+The absence of multi-factor authentication (IA-2) is categorized as High severity in the POA&M and is the priority for remediation. The remaining sampled weaknesses require validation of corrective actions and review of residual risk. These limited results do not establish that other baseline controls are satisfied.
 
-**Assessment Conclusion:** The SCA team assesses that TDPW-1's implemented controls, taken together with the tracked POA&M remediation plan, provide an acceptable basis for the AO to render a risk-based authorization decision. The SCA recommends the AO consider an **Authorization to Operate (ATO) with conditions**, contingent on remediation of the IA-2 finding within the timeline documented in the POA&M and continued monthly POA&M reporting for the remaining open items.
+**Assessment Conclusion:** The fictional SCA recommends completing the applicable control assessment and validating remediation, including IA-2, before the AO considers an initial ATO. The AO must evaluate the complete authorization package and residual risks; this scoped assessment is not an authorization decision.
 
 ---
 
