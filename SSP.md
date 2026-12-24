@@ -30,7 +30,7 @@
 | Operational Status | Operational |
 | Security Categorization | Moderate (FIPS 199) |
 | Classification Level | Unclassified // For Official Use Only (FOUO) |
-| Authorization Type | Authorization to Operate (ATO) |
+| Authorization Type | Initial ATO requested; decision pending |
 | Authorizing Official (AO) | Fictional 88 ABW Designated Authorizing Official (DAO) |
 
 ### 1.1 Purpose
@@ -176,8 +176,8 @@ The system is configured to log security-relevant events including logon/logoff,
 The ISSO manually reviews local audit logs on a weekly basis using Windows Event Viewer, given the absence of a centralized SIEM (a consequence of the system's standalone architecture). Findings of note are documented in an audit review log maintained by the ISSO and escalated to the ISSM as needed.
 
 **AU-8 — Time Stamps**
-*Status: Implemented*
-The system clock is manually synchronized against an authoritative time source during scheduled maintenance windows, since the workstation cannot reach a network time server. Time synchronization is logged as part of routine maintenance records.
+*Status: Partially Implemented*
+The system clock is manually synchronized against an authoritative time source during scheduled maintenance windows, since the workstation cannot reach a network time server. Time synchronization is logged as part of routine maintenance records. The June assessment identified approximately six minutes of drift; a correction was recorded on 28 June, but the recurring synchronization weakness remains open under [POAM-TDPW1-007](POAM.md#2-open-findings).
 
 **AU-9 — Protection of Audit Information**
 *Status: Implemented*
@@ -191,7 +191,7 @@ TDPW-1 is built and maintained against a documented baseline configuration deriv
 
 **CM-6 — Configuration Settings**
 *Status: Partially Implemented*
-The majority of DISA STIG settings have been applied and validated via SCAP compliance scan. A subset of findings remain open and are tracked in the POA&M (see Deliverable 2), pending remediation by the System Administrator.
+In the fictional June 12 assessment, six STIG configuration findings were identified. Four fixes were reported on June 28, with two remaining in progress and re-scan validation pending. See [POAM-TDPW1-003](POAM.md#2-open-findings).
 
 **CM-7 — Least Functionality**
 *Status: Implemented*
@@ -204,12 +204,12 @@ The ISSO maintains a hardware and software inventory for TDPW-1, including make/
 ### 6.4 Identification and Authentication (IA)
 
 **IA-2 — Identification and Authentication (Organizational Users)**
-*Status: Implemented*
-All users authenticate with a unique local username and password prior to gaining access; shared accounts are prohibited by local policy. Multi-factor authentication via CAC is not technically feasible in the current standalone configuration (no domain controller or PKI middleware infrastructure); this is documented as a Moderate-baseline deviation and tracked as an open POA&M item (see Deliverable 2).
+*Status: Partially Implemented*
+All users authenticate with a unique local username and password prior to gaining access; shared accounts are prohibited by local policy. Multi-factor authentication via CAC is not technically feasible in the current standalone configuration (no domain controller or PKI middleware infrastructure); this is documented as a Moderate-baseline deviation and tracked as [POAM-TDPW1-001](POAM.md#2-open-findings). Standalone authentication middleware is being evaluated; MFA has not been implemented.
 
 **IA-5 — Authenticator Management**
-*Status: Implemented*
-Local password policy enforces a 15-character minimum, complexity requirements, 60-day maximum password age, and password history of 24, consistent with DISA STIG and Air Force password policy requirements. Initial passwords are distributed via a sealed, hand-delivered credential per local SOP.
+*Status: Partially Implemented*
+Local password policy enforces a 15-character minimum, complexity requirements, 60-day maximum password age, and password history of 24, consistent with DISA STIG and Air Force password policy requirements. Initial passwords are distributed via a sealed, hand-delivered credential per local SOP. The administrator password has not been rotated within the required interval, so operating effectiveness is incomplete; see [POAM-TDPW1-005](POAM.md#2-open-findings).
 
 ### 6.5 System and Communications Protection (SC)
 
@@ -225,7 +225,7 @@ The system's fixed disk is encrypted using BitLocker with a TPM-backed key, prot
 
 **SI-2 — Flaw Remediation**
 *Status: Partially Implemented*
-Because the system has no network connectivity, security patches are applied manually using offline update packages transferred via approved, scanned removable media during scheduled maintenance windows (currently monthly). This offline cadence results in a patch latency greater than that of networked systems, tracked as an open POA&M item.
+Because the system has no network connectivity, security patches are applied manually using offline update packages transferred via approved, scanned removable media during scheduled maintenance windows (currently monthly). The assessment identified High-severity patches outside the scenario's 30-day target; see [POAM-TDPW1-002](POAM.md#2-open-findings).
 
 **SI-3 — Malicious Code Protection**
 *Status: Implemented*
@@ -233,7 +233,7 @@ Endpoint antivirus (Microsoft Defender for Endpoint, offline signature update mo
 
 **SI-4 — System Monitoring**
 *Status: Partially Implemented*
-Given the absence of network connectivity, host-based monitoring is limited to local antivirus alerting and manual audit log review (see AU-6). No centralized, real-time SIEM monitoring capability exists for this standalone asset; this limitation is documented as a residual risk accepted at the ISSM level pending future capability review.
+Given the absence of network connectivity, host-based monitoring is limited to local antivirus alerting and manual audit log review (see AU-6). No centralized, real-time SIEM monitoring capability exists for this standalone asset; this limitation remains an open finding under [POAM-TDPW1-004](POAM.md#2-open-findings). Local review is a compensating measure, not evidence of formal risk acceptance.
 
 ---
 
@@ -249,27 +249,29 @@ Given the absence of network connectivity, host-based monitoring is limited to l
 | AC-17 | Remote Access | AC | Not Applicable |
 | AU-2 | Event Logging | AU | Implemented |
 | AU-6 | Audit Record Review, Analysis, and Reporting | AU | Implemented |
-| AU-8 | Time Stamps | AU | Implemented |
+| AU-8 | Time Stamps | AU | Partially Implemented |
 | AU-9 | Protection of Audit Information | AU | Implemented |
 | CM-2 | Baseline Configuration | CM | Implemented |
 | CM-6 | Configuration Settings | CM | Partially Implemented |
 | CM-7 | Least Functionality | CM | Implemented |
 | CM-8 | System Component Inventory | CM | Implemented |
-| IA-2 | Identification and Authentication (Org. Users) | IA | Implemented |
-| IA-5 | Authenticator Management | IA | Implemented |
+| IA-2 | Identification and Authentication (Org. Users) | IA | Partially Implemented |
+| IA-5 | Authenticator Management | IA | Partially Implemented |
 | SC-7 | Boundary Protection | SC | Not Applicable / Compensating Control |
 | SC-28 | Protection of Information at Rest | SC | Implemented |
 | SI-2 | Flaw Remediation | SI | Partially Implemented |
 | SI-3 | Malicious Code Protection | SI | Implemented |
 | SI-4 | System Monitoring | SI | Partially Implemented |
 
-**Total controls documented: 20** (exceeds the 15-control minimum across all six required families: AC, AU, CM, IA, SC, SI)
+**Total selected controls documented: 21** (13 implemented, 6 partially implemented, 2 not applicable/tailored; six focus families: AC, AU, CM, IA, SC, SI).
+
+**Additional finding outside the selected 21-control set:** MP-5 (Media Transport) is tracked in [POAM-TDPW1-006](POAM.md#2-open-findings) following the simulated media-log self-assessment. Approved encrypted media and two-person handling are defined in Section 2.2, but three of the last twelve monthly reconciliation periods have incomplete logs. The media-handling process is partially implemented; this supplemental weakness is not counted as a completed SCA test.
 
 ---
 
 ## 8. Authorization Recommendation
 
-Based on the implementation status summarized above and the open items tracked in the accompanying POA&M, the ISSM recommends TDPW-1 for an **Authorization to Operate (ATO)** with conditions, contingent on remediation of open POA&M findings within their scheduled completion dates. This recommendation will be forwarded to the AO for risk acceptance determination in accordance with NIST SP 800-37 Rev 2 Step 5 (Authorize) and AFI 17-101.
+The fictional ISSM recommends completing the remaining applicable control assessments and validating remediation before the AO considers an initial **Authorization to Operate (ATO)**. The limited SCA and seven open POA&M items, including the High-severity MFA weakness, are inputs to the risk-based decision; they do not establish authorization or risk acceptance. The AO retains decision authority under RMF Step 5.
 
 ---
 
