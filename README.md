@@ -4,7 +4,7 @@
 
 **A fictional Air Force workstation | GRC / ISSO skills demonstration**
 
-| 20 documented controls | 10 simulated assessment checks | 7 open findings |
+| 21 documented controls | 10 simulated assessment checks | 7 open findings |
 | :---: | :---: | :---: |
 | System security plan | Security control assessment | POA&M remediation tracking |
 
@@ -38,12 +38,12 @@ TDPW-1 was designed as a realistic but simplified system: a single, non-networke
 
 | File | Description |
 |---|---|
-| [`SSP.md`](./SSP.md) | **System Security Plan** — system identification, environment/architecture, FIPS 199 categorization, applicable overlays and tailoring decisions, 20 documented NIST SP 800-53 Rev 5 controls across AC, AU, CM, IA, SC, and SI families, and assigned roles/POCs. |
+| [`SSP.md`](./SSP.md) | **System Security Plan** — system identification, environment/architecture, FIPS 199 categorization, applicable overlays and tailoring decisions, 21 documented NIST SP 800-53 Rev 5 controls across AC, AU, CM, IA, SC, and SI families, and assigned roles/POCs. |
 | [`POAM.md`](./POAM.md) | **Plan of Action and Milestones** — 7 open findings in table format, each with weakness ID, description, severity, responsible office, scheduled completion date, resources required, and current status. |
 | [`SCA.md`](./SCA.md) | **Security Control Assessment Summary** — assessment scope and SP 800-53A methodology, 10 controls tested with test method/expected/actual results and Satisfied / Other Than Satisfied findings, plus an overall assessment summary and authorization recommendation. |
 | [`Continuity-and-Disaster-Recovery.md`](./Continuity-and-Disaster-Recovery.md) | **Continuity and Disaster Recovery Plan** — proposed recovery targets, backup procedures, and response steps for the simulated workstation. |
 
-The three core authorization documents are cross-referenced: findings noted as "Partially Implemented" in the SSP are the same controls tested as "Other Than Satisfied" in the SCA, which in turn map to the corresponding weakness entries in the POA&M — mirroring how a real authorization package ties together across artifacts.
+The core authorization documents distinguish design status, assessment results and remediation status. Of 21 selected SSP controls, 10 were assessed in the fictional SCA (6 Satisfied, 4 Other Than Satisfied). Four SCA findings and three additional ISSO self-assessment findings map to the seven open POA&M entries. MP-5 is an additional media-transport finding outside the selected SSP control count. This is a scoped exercise, not a complete baseline assessment or an actual authorization.
 
 ## Why This Project
 
